@@ -47,7 +47,7 @@ export function WorkWall({ logos }: { logos: Logos }) {
       const u = Math.min(1.1, Math.max(0.62, (H - 150) / 750));
       const g = 22 * u;
       const WT = Math.max(300, 330 * u);
-      const HT = Math.max(228, 250 * u);
+      const HT = Math.max(240, 282 * u); // tall enough for the summary text inside the tile
       const WL = narrow ? 150 : Math.max(230, 250 * u); // the label column keeps its width so "INTERNSHIPS" fits at 19px bold
       const CH = Math.max(42, 54 * u); // pill height
       const CG = 12 * u; // gap between pill rows
@@ -158,10 +158,8 @@ function WorkTile({ w, logo }: { w: ReturnType<typeof byGroup>[number]; logo: st
         </span>
         <span className="tile-name">{w.name}</span>
         <span className="tile-role">{w.role}{w.sector ? ` · ${w.sector}` : ""}</span>
-        <span className="tile-more">
-          <span className="tile-metric">{w.metric}</span>
-          <span className="tile-view">{home.overlay.view} →</span>
-        </span>
+        <span className="tile-text">{w.summary}</span>
+        <span className="tile-view">{home.overlay.view} →</span>
       </span>
     </Link>
   );

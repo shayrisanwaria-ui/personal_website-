@@ -316,22 +316,13 @@ html.ov-open { overflow: hidden; }
 .tile-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1rem 1.1rem 1.05rem; }
 .tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; min-width: 0; }
 .chipdate { font: 700 0.68rem/1 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; border: 2px solid currentColor; border-radius: 99px; padding: 0.4em 0.8em; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.tile-name { margin-top: auto; font: 700 clamp(1.6rem, 2.3vw, 2.4rem)/1 var(--font-text); letter-spacing: -0.03em; transition: transform 0.4s var(--ease-ui); }
-.tile-role { margin-top: 0.45rem; font-size: 0.85rem; line-height: 1.25; font-weight: 700; transition: transform 0.4s var(--ease-ui); }
-.tile-more { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8rem; opacity: 0; transform: translateY(10px); transition: opacity 0.25s var(--ease-ui), transform 0.4s var(--ease-ui); }
-.tile-metric { font: 700 1.2rem/1.12 var(--font-text); max-width: 14ch; color: var(--blaze); } /* 19.2px bold: large text, the smallest size orange may be; only ever on the blue hover state */
-.tile-view { font: 700 0.74rem/1 var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; border-bottom: 2px solid var(--blaze); padding-bottom: 0.2em; }
+.tile-name { margin-top: auto; font: 700 clamp(1.5rem, 2vw, 2rem)/1 var(--font-text); letter-spacing: -0.03em; }
+.tile-role { margin-top: 0.35rem; font-size: 0.8rem; line-height: 1.25; font-weight: 700; }
+.tile-text { margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.32; font-weight: 500; } /* Round 5: the summary is always visible, so nobody has to open every tile to read it */
+.tile-view { margin-top: 0.6rem; align-self: flex-start; font: 700 0.72rem/1 var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; border-bottom: 2px solid currentColor; padding-bottom: 0.2em; }
 .tile-work:hover, .tile-work:focus-visible { background: var(--bluebonnet); color: var(--warm-white); }
-.tile-work:hover .tile-name, .tile-work:focus-visible .tile-name, .tile-work:hover .tile-role, .tile-work:focus-visible .tile-role { transform: translateY(-4.9rem); }
-.tile-work:hover .tile-more, .tile-work:focus-visible .tile-more { opacity: 1; transform: none; }
+.tile-work:hover .tile-view, .tile-work:focus-visible .tile-view { border-bottom-color: var(--blaze); }
 .tile-work:focus-visible { outline: 3px solid var(--warm-white); outline-offset: 4px; }
-/* touch: no hover, so the result is always shown; the tile stays Warm White, so the result is Bluebonnet there (never orange on cream) */
-@media (hover: none) {
-  .tile-more { opacity: 1; transform: none; }
-  .tile-name, .tile-role { transform: translateY(-4.9rem); }
-  .tile-metric { color: var(--bluebonnet); }
-  .tile-view { border-bottom-color: var(--bluebonnet); }
-}
 /* skills and languages: Warm White pills, Bluebonnet text; as wide as their text (measured in WorkWall), nothing clips */
 .tile-chip { display: flex; align-items: center; padding: 0 1.3rem; border-radius: 99px; background: var(--warm-white); color: var(--bluebonnet); white-space: nowrap; font: 700 1rem/1 var(--font-text); letter-spacing: -0.01em; }
 
@@ -349,7 +340,7 @@ html.ov-open { overflow: hidden; }
 @media (max-width: 640px) { .ov-title { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .door-leaf, .door-frame, .door-glow, .tile-name, .tile-role, .tile-more { transition: none; }
+  .door-leaf, .door-frame, .door-glow { transition: none; }
   .edu-main, .edu-small { animation: none; }
 }
 
@@ -357,7 +348,6 @@ html.ov-open { overflow: hidden; }
 @media (max-width: 640px) {
   .tile-in { padding: 0.85rem 0.9rem; }
   .tile-name { font-size: 1.5rem; }
-  .tile-more { left: 0.9rem; right: 0.9rem; bottom: 0.85rem; }
 }
 
 /* ---------- case pages (Round 5): one short page per role or project ---------- */
