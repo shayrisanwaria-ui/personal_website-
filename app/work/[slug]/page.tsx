@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { AppLink as Link } from "@/components/AppLink";
 import { notFound } from "next/navigation";
-import { getWork, nextWork, works } from "@/content/works";
-import { gallerySlots, heroSlot } from "@/content/images";
+import { getWork, works } from "@/content/works";
+import { gallerySlots } from "@/content/images";
 import { sections, site } from "@/content/site";
 import { GLImage } from "@/components/GLImage";
-import { FitText } from "@/components/FitText";
 import { Marker } from "@/components/Marker";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,100 +21,87 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title, description: w.summary, openGraph: { title, description: w.summary }, twitter: { title, description: w.summary } };
 }
 
+/**
+ * Round 5: one short page per role or project, no poster title. A small header (name, role, dates, site), then Context,
+ * What I did and one Highlight line in small type, then the other roles/projects as plain rows just below.
+ */
 export default async function WorkPage({ params }: Props) {
   const w = getWork((await params).slug);
   if (!w) notFound();
-  const next = nextWork(w);
+  const others = works.filter((x) => x.slug !== w.slug);
+  const group = (g: "experience" | "projects") => others.filter((x) => x.group === g);
 
   return (
     <>
-      <article>
-        {/* 1. Giant title on the flat blue; meta along the bottom, like a poster */}
-        <header className="section flex min-h-svh flex-col justify-between !pb-0 !pt-[calc(var(--header-h)+1rem)]">
-          <div className="flex items-start justify-between gap-6">
-            <p className="meta m-0" data-reveal="fade">
-              {w.group === "experience" ? sections.experience.title : sections.projects.title} · {w.year}
-            </p>
-            <p className="meta m-0 max-w-[18rem] text-right" data-reveal="fade" data-delay="0.1">
-              {w.fullName}
-            </p>
-          </div>
-
-          <div className="py-8 md:py-0">
-            <FitText text={w.name} />
-          </div>
-
-          {/* Round 4: the facts sit on a full-width Warm White band, Bluebonnet text */}
-          <dl className="theme-cream -mx-[var(--pad)] m-0 grid grid-cols-2 gap-x-6 gap-y-5 px-[var(--pad)] py-6 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end" data-surface="light" data-reveal="fade" data-delay="0.4" data-start="top bottom">
-            <div><dt className="meta">Role</dt><dd className="m-0 mt-1 text-[clamp(1.05rem,1.4vw,1.3rem)] font-bold">{w.role}</dd></div>
-            <div><dt className="meta">Dates</dt><dd className="m-0 mt-1 text-[clamp(1.05rem,1.4vw,1.3rem)] font-bold">{w.dates}</dd></div>
-            <div>
-              <dt className="meta">Sector</dt>
-              <dd className="m-0 mt-1 text-[clamp(1.05rem,1.4vw,1.3rem)] font-bold">{w.sector ?? <Marker>sector</Marker>}</dd>
-            </div>
-            <div className="col-span-2 md:col-span-1 md:text-right">
-              {w.website ? (
-                <a href={w.website} target="_blank" rel="noopener noreferrer" className="u text-[clamp(1.1rem,1.6vw,1.5rem)] font-bold" data-cursor="Visit" style={{ backgroundSize: "100% 2px", backgroundPosition: "0 100%" }}>
-                  {w.websiteLabel ?? "Visit site ↗"}
-                </a>
-              ) : (
-                <Marker>website URL</Marker>
-              )}
-            </div>
-          </dl>
-        </header>
-
-        {/* 2. Wide image (none for a place with no picture; "blank" = an empty picture space without a label) */}
-        {w.hero !== "none" && (
-          <div className="mt-2">
-            <GLImage slot={heroSlot(w.slug)} priority sizes="100vw" blank={w.hero === "blank"} />
-          </div>
-        )}
-
-        <div className="section grid gap-12 pt-12 md:gap-16 md:pt-16">
-          {/* 3. Context */}
-          <section aria-labelledby="ctx" className="grid gap-6 md:grid-cols-12">
-            <h2 id="ctx" className="meta m-0 md:col-span-3">{sections.context}</h2>
-            <p className="m-0 text-[clamp(1.5rem,2.8vw,2.6rem)] font-bold leading-[1.15] tracking-[-0.02em] md:col-span-9" data-reveal="lines">
-              {w.context ?? <Marker>{w.contextTodo}</Marker>}
-            </p>
-          </section>
-
-          {/* 4. What I did */}
-          <section aria-labelledby="did" className="theme-cream grid gap-6 rounded-[1.1rem] p-5 md:grid-cols-12 md:p-8" data-surface="light">
-            <h2 id="did" className="meta m-0 md:col-span-3">{sections.did}</h2>
-            <ol className="m-0 list-none p-0 md:col-span-9">
-              {w.bullets.map((b, i) => (
-                <li key={i} data-reveal="fade" className="rule grid grid-cols-[2.5rem_1fr] gap-2 py-4 text-[clamp(1.1rem,1.6vw,1.5rem)] font-bold leading-snug">
-                  <span className="meta pt-1 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{b}</span>
-                </li>
-              ))}
-              <li className="rule" aria-hidden />
-            </ol>
-          </section>
-
-          {/* 5. Gallery (only where there are pictures to show) */}
-          {w.gallery && (
-            <section aria-labelledby="gal">
-              <h2 id="gal" className="meta m-0 mb-6">{sections.gallery}</h2>
-              <div className="grid gap-6 md:grid-cols-2">
-                {gallerySlots(w.slug).map((id) => (
-                  <GLImage key={id} slot={id} sizes="(min-width:768px) 50vw, 100vw" />
-                ))}
-              </div>
-            </section>
+      <article className="section case" style={{ paddingBlock: "calc(var(--header-h) + 2.5rem) clamp(2rem, 4vw, 3rem)" }}>
+        <p className="meta m-0" data-reveal="fade">
+          {w.group === "experience" ? sections.experience.title : sections.projects.title} · {w.year}
+        </p>
+        <h1 className="case-title" data-reveal="fade">{w.fullName}</h1>
+        <p className="case-sub">
+          {w.role} · {w.dates}
+          {w.sector ? <> · {w.sector}</> : null}
+          {" · "}
+          {w.website ? (
+            <a href={w.website} target="_blank" rel="noopener noreferrer" className="u" data-cursor="Visit" style={{ backgroundSize: "100% 2px", backgroundPosition: "0 100%" }}>
+              {w.websiteLabel ?? "Visit site ↗"}
+            </a>
+          ) : (
+            <Marker>website URL</Marker>
           )}
+        </p>
+
+        <div className="case-grid">
+          <section aria-labelledby="ctx">
+            <h2 id="ctx" className="meta m-0">{sections.context}</h2>
+            <p className="case-text">{w.context ?? <Marker>{w.contextTodo}</Marker>}</p>
+          </section>
+
+          <section aria-labelledby="did" className="case-did theme-cream" data-surface="light">
+            <h2 id="did" className="meta m-0">{sections.did}</h2>
+            <ul className="case-list">
+              {w.bullets.map((b, i) => (
+                <li key={i}>{b}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="hl">
+            <h2 id="hl" className="meta m-0">Highlight</h2>
+            <p className="case-text case-hl">{w.metric}</p>
+          </section>
         </div>
+
+        {w.gallery && (
+          <section aria-labelledby="gal" className="case-gal">
+            <h2 id="gal" className="meta m-0 mb-4">{sections.gallery}</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {gallerySlots(w.slug).map((id) => (
+                <GLImage key={id} slot={id} sizes="(min-width:768px) 50vw, 100vw" />
+              ))}
+            </div>
+          </section>
+        )}
       </article>
 
-      {/* 6. Next: the next project */}
-      <section className="section" style={{ paddingBlock: "clamp(3rem, 7vw, 6rem)" }}>
-        <p className="meta m-0">{sections.next[w.group]}</p>
-        <Link href={`/work/${next.slug}`} className="hl mt-4 block" data-cursor="View" data-transition-label={next.name}>
-          <span className="display t-case mt-3 block text-balance">{next.name}</span>
-          <span className="meta mt-6 block">{next.role} · {next.year} →</span>
-        </Link>
+      <section className="section case-more" style={{ paddingBlock: "clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem)" }} aria-label="More work">
+        {(["experience", "projects"] as const).map((g) =>
+          group(g).length ? (
+            <div key={g}>
+              <h2 className="meta m-0">{g === "experience" ? sections.experience.kicker : sections.projects.title}</h2>
+              <ul className="case-rows">
+                {group(g).map((x) => (
+                  <li key={x.slug}>
+                    <Link href={`/work/${x.slug}`} className="hl" data-cursor="View" data-transition-label={x.name}>
+                      <span className="case-row-name">{x.name}</span>
+                      <span className="case-row-meta">{x.role} · {x.year} →</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null,
+        )}
       </section>
     </>
   );

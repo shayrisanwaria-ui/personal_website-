@@ -27,9 +27,14 @@ export function Header() {
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
+    let n = 0;
+    const t = window.setInterval(() => { update(); if (++n > 16) window.clearInterval(t); }, 250); // the hero is not laid out on the very first frames
+    window.addEventListener("load", onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      window.clearInterval(t);
+      window.removeEventListener("load", onScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);

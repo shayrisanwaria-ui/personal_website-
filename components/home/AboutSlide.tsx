@@ -15,11 +15,10 @@ const join = (...p: (string | false | undefined)[]) => p.filter(Boolean).join(",
  */
 export function AboutSlide() {
   const studying = about.education.filter((e) => e.studying);
-  const previously = about.education.filter((e) => !e.studying);
   const L = about.labels;
 
   return (
-    <section id="about" className="slide about" aria-labelledby="about-title" data-cover>
+    <section id="about" className="slide about" aria-labelledby="about-title">
       <div className="about-grid">
         <div className="about-fig">
           <div className="about-portrait" data-reveal="fade">
@@ -43,21 +42,9 @@ export function AboutSlide() {
                     </li>
                   ))}
                 </ul>
-                <h4 className="meta label label-sub">{L.previously}</h4>
-                <ul className="prev">
-                  {previously.map((e) => (
-                    <li key={e.id}>{join(e.school, e.detail, e.dates)}</li>
-                  ))}
-                </ul>
               </section>
 
-              <section aria-labelledby="about-lang" className="about-lang">
-                <h3 id="about-lang" className="meta label">{L.languages}</h3>
-                <ul className="langs">
-                  {about.languages.map((l) => (
-                    <li key={l.name}>{l.name}, <span className="lvl">{l.level}</span></li>
-                  ))}
-                </ul>
+              <section className="about-lang">
                 {!DEMO && (
                   <a href={site.resume} download data-cursor="Download" data-magnetic className="btn-ink roll-host">
                     <Roll>{about.download}</Roll> <span aria-hidden>↓</span>

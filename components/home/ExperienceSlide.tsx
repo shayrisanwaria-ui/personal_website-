@@ -30,7 +30,7 @@ export function ExperienceSlide({ logos }: { logos: Logos }) {
     const r = e.currentTarget.getBoundingClientRect();
     onOpen(id, e.detail === 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: e.clientX, y: e.clientY });
   };
-  const school = [...about.education].reverse();
+  const school = about.education.filter((e) => e.id === "mesa" || e.id === "nmims");
 
   return (
     <section id="experience" className="slide experience theme-cream" data-surface="light" aria-labelledby="experience-title">

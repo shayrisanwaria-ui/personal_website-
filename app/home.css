@@ -58,7 +58,7 @@ html.js .stack [data-cover] { position: sticky; top: var(--stick, 0px); }
 .hero-nav a { color: var(--warm-white); text-underline-offset: 0.55em; text-decoration: underline transparent 2px; transition: text-decoration-color 0.2s var(--ease-ui); }
 .hero-nav a:hover, .hero-nav a:focus-visible { text-decoration-color: var(--blaze); }
 .hero-greeting { margin: 1.4rem 0 0; color: var(--warm-white); font: 700 clamp(1.5rem, 2.4vw, 2.2rem)/1.2 var(--font-text); }
-.hero-bio { margin: 1.4rem 0 0; color: var(--blaze); font: 700 clamp(1.5rem, 2.6vw, 2.4rem)/1.15 var(--font-text); } /* orange text only at 24px or larger */
+.hero-bio { margin: 1.4rem auto 0; max-width: 42rem; padding-inline: var(--pad); color: var(--blaze); font: 700 clamp(1.5rem, 2.6vw, 2.4rem)/1.15 var(--font-text); } /* orange text only at 24px or larger */
 .cue {
   position: absolute;
   left: 50%;
@@ -137,18 +137,13 @@ html.js .slide-title:not([data-rv]) .st-l { visibility: hidden; animation: rv-fa
 .about-lang { display: flex; flex-direction: column; align-items: flex-start; }
 .about-lang .btn-ink { margin-top: auto; }
 .label { margin: 0 0 0.5rem; }
-.label-sub { margin-top: 1rem; }
-.study, .prev, .langs { margin: 0; padding: 0; list-style: none; }
+.study { margin: 0; padding: 0; list-style: none; }
 .study li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.45rem; border-top: 2px solid var(--line); font-weight: 700; font-size: clamp(0.95rem, 1.15vw, 1.1rem); line-height: 1.25; }
 .study li:last-child { border-bottom: 2px solid var(--line); }
 .study-years { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.prev { font-size: 0.92rem; line-height: 1.35; font-weight: 500; }
-.prev li { padding-block: 0.22rem; }
 .skills { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.4rem; }
 .skills > div { padding-block: 0.4rem 0.5rem; border-top: 2px solid var(--line); }
 .skills dd { margin: 0.1rem 0 0; font-size: 0.92rem; line-height: 1.28; font-weight: 700; }
-.langs { display: flex; flex-direction: column; gap: 0.1rem; font-weight: 700; margin-bottom: 0.9rem; }
-.langs .lvl { font-weight: 500; }
 /* a filled button on the cream card: Bluebonnet with Warm White text (10.3:1). Press feedback per Emil: scale(.97), 160ms ease-out. */
 .btn-ink {
   display: inline-flex;
@@ -340,45 +335,22 @@ html.ov-open { overflow: hidden; }
 /* skills and languages: Warm White pills, Bluebonnet text; as wide as their text (measured in WorkWall), nothing clips */
 .tile-chip { display: flex; align-items: center; padding: 0 1.3rem; border-radius: 99px; background: var(--warm-white); color: var(--bluebonnet); white-space: nowrap; font: 700 1rem/1 var(--font-text); letter-spacing: -0.01em; }
 
-/* education timeline: four tall cards along a line (a column on phones) */
-.edu { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: center; padding: clamp(5rem, 12vh, 7rem) var(--pad) clamp(1.6rem, 5vh, 3rem); }
-.edu-list { --edu-gap: clamp(0.8rem, 1.6vw, 1.6rem); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--edu-gap); }
-.edu-item { display: grid; grid-template-rows: auto auto 1fr; row-gap: 0.7rem; min-width: 0; }
-.edu-year { font: 700 clamp(2.6rem, 8.2vw, 8.6rem)/0.9 var(--font-text); letter-spacing: -0.045em; color: var(--blaze); } /* Blaze on the blue: 24px or larger */
-/* the line runs through the dot to the next card; the dot is Blaze with a Bluebonnet rim, so it never touches the cream line */
-.edu-node { position: relative; height: 1.4rem; }
-.edu-node::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--edu-gap)); top: 50%; height: 4px; margin-top: -2px; background: var(--warm-white); transform-origin: 0 50%; }
-.edu-item:last-child .edu-node::before { right: 0; }
-.edu-node::after { content: ""; position: absolute; left: 0; top: 50%; width: 1.4rem; height: 1.4rem; margin-top: -0.7rem; border-radius: 50%; background: var(--blaze); border: 4px solid var(--bluebonnet); box-sizing: border-box; }
-.edu-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; min-height: min(56svh, 31rem); padding: clamp(1rem, 1.8vw, 1.6rem); border-radius: 18px; }
-.edu-card .logo { margin-bottom: auto; width: clamp(3rem, 4vw, 3.8rem) !important; height: clamp(3rem, 4vw, 3.8rem) !important; }
-.edu-name { margin: 0; font: 700 clamp(1.45rem, 2.25vw, 2.4rem)/1.02 var(--font-text); letter-spacing: -0.03em; text-wrap: balance; }
-.edu-detail { margin: 0; font-weight: 700; }
+/* education (Round 5): one big Warm White card for Mesa, then the other schools in small text with small logos */
+.edu { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(1.2rem, 3vh, 2rem); padding: clamp(5rem, 12vh, 7rem) var(--pad) clamp(1.6rem, 5vh, 3rem); }
+.edu-main { width: min(100%, 46rem); display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 18px; animation: edu-in 0.4s var(--ease-ui) both; }
+.edu-name { margin: 0; font: 700 clamp(2rem, 4.6vw, 4rem)/1 var(--font-text); letter-spacing: -0.03em; text-wrap: balance; }
 .edu-dates { margin: 0; }
+.edu-small { width: min(100%, 46rem); margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; animation: edu-in 0.4s var(--ease-ui) 0.12s both; }
+.edu-small li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; line-height: 1.25; color: var(--warm-white); }
+.edu-small li > span:last-child { display: flex; flex-direction: column; }
+.edu-small b { font-weight: 700; }
+.edu-small i { font-style: normal; font-weight: 500; }
 @keyframes edu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes edu-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes edu-dot { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
-.edu-year, .edu-card { animation: edu-in 0.4s var(--ease-ui) both; animation-delay: calc(0.45s + var(--i) * 0.08s); }
-.edu-node::before { animation: edu-line 0.45s var(--ease-ui) both; animation-delay: calc(0.4s + var(--i) * 0.08s); }
-.edu-node::after { animation: edu-dot 0.3s var(--ease-ui) both; animation-delay: calc(0.4s + var(--i) * 0.08s); }
-@media (max-width: 899px) {
-  .edu { align-content: start; }
-  .edu-list { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .edu-item { grid-template-columns: 1.4rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1rem; row-gap: 0.4rem; padding-bottom: 1.2rem; }
-  .edu-node { grid-column: 1; grid-row: 1 / -1; height: auto; }
-  .edu-node::before { left: 50%; right: auto; width: 4px; height: auto; top: 0; bottom: calc(-1.2rem); margin: 0 0 0 -2px; transform-origin: 50% 0; }
-  .edu-item:last-child .edu-node::before { bottom: 0; }
-  .edu-node::after { left: 0; top: 0.5rem; margin-top: 0; }
-  .edu-year { grid-column: 2; grid-row: 1; font-size: clamp(2.4rem, 12vw, 3.4rem); }
-  .edu-card { grid-column: 2; grid-row: 2; min-height: 0; }
-  .edu-card .logo { margin-bottom: 0.4rem; }
-  @keyframes edu-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-}
 @media (max-width: 640px) { .ov-title { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .door-leaf, .door-frame, .door-glow, .tile-name, .tile-role, .tile-more { transition: none; }
-  .edu-year, .edu-card, .edu-node::before, .edu-node::after { animation: none; }
+  .edu-main, .edu-small { animation: none; }
 }
 
 /* phones: tiles keep their width (see WorkWall), type a little smaller */
@@ -387,3 +359,28 @@ html.ov-open { overflow: hidden; }
   .tile-name { font-size: 1.5rem; }
   .tile-more { left: 0.9rem; right: 0.9rem; bottom: 0.85rem; }
 }
+
+/* ---------- case pages (Round 5): one short page per role or project ---------- */
+.case-title { margin: 0.6rem 0 0; font: 700 clamp(1.9rem, 3.6vw, 3rem)/1.05 var(--font-text); letter-spacing: -0.03em; text-wrap: balance; }
+.case-sub { margin: 0.7rem 0 0; font-weight: 700; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.case-grid { margin-top: clamp(1.6rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 2.4vw, 2rem); }
+@media (min-width: 900px) {
+  .case-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "ctx did" "hl did"; align-items: start; column-gap: clamp(2rem, 4vw, 4rem); }
+  .case-grid > :nth-child(1) { grid-area: ctx; }
+  .case-grid > :nth-child(2) { grid-area: did; }
+  .case-grid > :nth-child(3) { grid-area: hl; }
+}
+.case-grid > section > .meta { margin-bottom: 0.5rem; }
+.case-text { margin: 0; font-weight: 500; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.45; }
+.case-hl { font-weight: 700; }
+.case-did { padding: clamp(1rem, 2vw, 1.5rem); border-radius: 14px; }
+.case-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; font-weight: 700; font-size: clamp(0.98rem, 1.2vw, 1.1rem); line-height: 1.4; }
+.case-list li { padding-top: 0.6rem; border-top: 2px solid var(--line); }
+.case-list li:first-child { padding-top: 0; border-top: 0; }
+.case-gal { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.case-more { display: grid; gap: 1.4rem clamp(2rem, 4vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.case-rows { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.case-rows li { border-top: 2px solid var(--line); }
+.case-rows a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; padding-block: 0.7rem; }
+.case-row-name { font: 700 clamp(1.1rem, 1.6vw, 1.4rem)/1.2 var(--font-text); }
+.case-row-meta { font-size: 0.85rem; font-weight: 500; }

@@ -9,10 +9,10 @@ import { prefersReducedMotion } from "@/lib/store";
 import type { Logos } from "./ExperienceSlide";
 
 /**
- * Work overlay: a curved wall of tiles you drag or scroll along. Four lanes (Round 4):
- *   internships & roles  ·  projects  ·  skills  ·  languages
+ * Work overlay: a curved wall of tiles you drag or scroll along. Three lanes (Round 5, languages removed):
+ *   internships & roles  ·  projects  ·  skills
  * Each work tile rests as a Warm White card (name, dates, role, logo); hover / focus turns it Bluebonnet and shows the headline
- * result (Blaze Orange) and a link to the case study. Skills and languages are plain pills with no group labels.
+ * result (Blaze Orange) and a link to the case study. Skills are plain pills with no group labels.
  * Positions are absolute; every frame each tile is bent onto a cylinder (translate + rotateY) from its distance to the centre.
  *
  * Fit rules (the Round 3 screenshot showed circles and chips spilling out of their boxes):
@@ -27,7 +27,6 @@ export function WorkWall({ logos }: { logos: Logos }) {
   const exp = useMemo(() => byGroup("experience"), []);
   const prj = useMemo(() => byGroup("projects"), []);
   const skills = useMemo(() => about.skills.flatMap((g) => g.items), []);
-  const langs = useMemo(() => about.languages.map((l) => `${l.name} · ${l.level}`), []);
 
   useEffect(() => {
     const root = ref.current!;
@@ -44,7 +43,7 @@ export function WorkWall({ logos }: { logos: Logos }) {
       W = host.clientWidth;
       H = host.clientHeight;
       const narrow = W < 640;
-      // u scales the lane heights so four lanes fit the screen height; tile CONTENT is never scaled
+      // u scales the lane heights so three lanes fit the screen height; tile CONTENT is never scaled
       const u = Math.min(1.1, Math.max(0.62, (H - 150) / 750));
       const g = 22 * u;
       const WT = Math.max(300, 330 * u);
@@ -56,9 +55,9 @@ export function WorkWall({ logos }: { logos: Logos }) {
 
       const specs: Spec[] = [];
       const put = (s: Spec) => specs.push(s);
-      const total = HT * 2 + CH * 3 + CG + g * 3;
+      const total = HT * 2 + CH * 2 + CG + g * 2;
       const top = Math.max(narrow ? 64 : 84, (H - total) / 2 + 20);
-      const y1 = top, y2 = y1 + HT + g, y3 = y2 + HT + g, y4 = y3 + CH * 2 + CG + g;
+      const y1 = top, y2 = y1 + HT + g, y3 = y2 + HT + g;
 
       // lanes 1 and 2: work tiles
       let end = 0;
@@ -79,14 +78,7 @@ export function WorkWall({ logos }: { logos: Logos }) {
         put({ key, kind: "chip", w, h: CH, x: rows[r], y: y3 + r * (CH + CG) });
         rows[r] += w + g * 0.55;
       });
-      let xl = x0;
-      put({ key: "l-lng", kind: "label", w: WL, h: CH, x: margin, y: y4 });
-      langs.forEach((_, i) => {
-        const key = `g-${i}`, w = pill(key);
-        put({ key, kind: "chip", w, h: CH, x: xl, y: y4 });
-        xl += w + g * 0.55;
-      });
-      end = Math.max(end, ...rows, xl);
+      end = Math.max(end, ...rows);
 
       cxs = [];
       specs.forEach((s) => {
@@ -130,7 +122,7 @@ export function WorkWall({ logos }: { logos: Logos }) {
       root.removeEventListener("focusin", onFocus);
       pan.destroy();
     };
-  }, [exp, prj, skills, langs]);
+  }, [exp, prj, skills]);
 
   const lane = home.overlay.lanes;
   return (
@@ -144,9 +136,6 @@ export function WorkWall({ logos }: { logos: Logos }) {
 
         <div className="tile tile-label" data-tile="l-skl"><p className="tile-label-t">{lane.skills}</p></div>
         {skills.map((t, i) => <div key={t} className="tile tile-chip" data-tile={`s-${i}`}>{t}</div>)}
-
-        <div className="tile tile-label" data-tile="l-lng"><p className="tile-label-t">{lane.languages}</p></div>
-        {langs.map((t, i) => <div key={t} className="tile tile-chip" data-tile={`g-${i}`}>{t}</div>)}
       </div>
       <div className="ov-foot" data-ov-in><span className="meta">{home.overlay.hintDrag}</span><span className="ov-bar" aria-hidden><i /></span></div>
     </div>
